@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Outpost Security — Elite Executive Protection | Southern California</title>
+<meta name="description" content="Outpost Security — Southern California's premier executive protection, armed security, and mobile patrol. Licensed, insured, 24/7 response."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://images.unsplash.com"/>
+
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1400&q=75&auto=format" fetchpriority="high"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ━━━━ TOKENS ━━━━ */
+:root{
+  --blk:#0a0a0a;
+  --blk2:#111;
+  --nvy:#16233A;
+  --nvy2:#1a2c4a;
+  --gld:#C8A24D;
+  --gld2:#e0bc6e;
+  --gld3:#8a6e35;
+  --slv:#BFC3C7;
+  --slv2:#7a7e82;
+  --slv3:#3a3d40;
+  --wht:#fff;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --easeo:cubic-bezier(0,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:80px;font-size:16px;}
+body{background:var(--blk);color:var(--slv);font-family:'Open Sans',sans-serif;overflow-x:hidden;line-height:1.7;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;cursor:pointer;}
+button{cursor:pointer;font-family:inherit;}
+::selection{background:var(--gld);color:var(--blk);}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:#080808;}
+::-webkit-scrollbar-thumb{background:var(--gld3);}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
+
+/* ━━━━ PRELOADER ━━━━ */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--blk);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  transition:opacity .6s var(--ease) .1s,visibility .6s .1s;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-shield{width:72px;height:72px;animation:ldPop .5s var(--ease) .3s both;}
+.ld-shield svg{width:100%;height:100%;stroke:var(--gld);fill:none;stroke-width:1.2;}
+.ld-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.36em;color:var(--wht);animation:ldPop .5s var(--ease) .5s both;}
+.ld-sub{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.45em;color:var(--gld);text-transform:uppercase;animation:ldPop .5s var(--ease) .65s both;}
+.ld-bar{width:180px;height:1px;background:rgba(255,255,255,.06);}
+.ld-bar-inner{height:100%;width:0;background:linear-gradient(90deg,transparent,var(--gld),transparent);animation:ldBar 1.4s var(--ease) .4s forwards;}
+@keyframes ldPop{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@keyframes ldBar{to{width:100%;}}
+
+/* ━━━━ NAV ━━━━ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:80px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.2rem,5vw,4.5rem);
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);
+}
+#nav.scrolled{
+  background:rgba(8,8,8,.96);
+  backdrop-filter:blur(16px);
+  border-bottom-color:rgba(200,162,77,.1);
+  box-shadow:0 2px 40px rgba(0,0,0,.8);
+}
+.n-logo{display:flex;align-items:center;gap:13px;flex-shrink:0;}
+.n-logo-icon{width:38px;height:38px;flex-shrink:0;}
+.n-logo-icon svg{width:100%;height:100%;stroke:var(--gld);fill:none;stroke-width:1.3;transition:filter .3s;}
+.n-logo:hover .n-logo-icon svg{filter:drop-shadow(0 0 6px rgba(200,162,77,.5));}
+.n-logo-txt{font-family:'Montserrat',sans-serif;font-weight:900;font-size:.88rem;letter-spacing:.14em;color:var(--wht);line-height:1.1;text-transform:uppercase;}
+.n-logo-txt small{display:block;font-size:.42rem;font-weight:600;letter-spacing:.42em;color:var(--gld);margin-top:3px;}
+.n-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.n-links a{
+  font-family:'Montserrat',sans-serif;font-weight:600;font-size:.58rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--slv);
+  position:relative;padding-bottom:3px;transition:color .25s;
+}
+.n-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gld);transition:width .3s var(--ease);}
+.n-links a:hover,.n-links a.on{color:var(--wht);}
+.n-links a:hover::after,.n-links a.on::after{width:100%;}
+.n-right{display:flex;align-items:center;gap:1rem;}
+.n-call{
+  display:flex;align-items:center;gap:7px;
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.58rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gld);transition:color .25s;
+}
+.n-call svg{width:13px;height:13px;stroke:var(--gld);fill:none;flex-shrink:0;}
+.n-call:hover{color:var(--gld2);}
+.n-btn{
+  background:var(--gld);color:var(--blk);
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:.56rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:10px 20px;position:relative;overflow:hidden;
+  transition:box-shadow .3s,transform .3s;
+}
+.n-btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transition:left .45s var(--ease);}
+.n-btn:hover{box-shadow:0 6px 22px rgba(200,162,77,.4);transform:translateY(-1px);}
+.n-btn:hover::before{left:150%;}
+.n-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;width:36px;}
+.n-burger span{display:block;width:100%;height:1.5px;background:var(--slv);transition:transform .3s var(--ease),opacity .3s,background .3s;}
+.n-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);background:var(--gld);}
+.n-burger.open span:nth-child(2){opacity:0;}
+.n-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--gld);}
+
+/* ━━━━ MOBILE DRAWER ━━━━ */
+.mob-bg{position:fixed;inset:0;z-index:1998;background:rgba(0,0,0,.85);opacity:0;pointer-events:none;transition:opacity .35s;}
+.mob-bg.on{opacity:1;pointer-events:all;}
+.mob-dr{
+  position:fixed;top:0;right:-100%;width:min(76vw,300px);height:100dvh;
+  z-index:1999;background:#080808;
+  border-left:1px solid rgba(200,162,77,.1);
+  display:flex;flex-direction:column;
+  transition:right .38s var(--ease);
+  overflow-y:auto;
+}
+.mob-dr.on{right:0;}
+.mob-head{height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.04);}
+.mob-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.22em;color:var(--wht);}
+.mob-x{background:none;border:none;color:var(--slv2);font-size:1.1rem;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:color .2s;}
+.mob-x:hover{color:var(--gld);}
+.mob-nav{list-style:none;padding:1rem 1.5rem;flex:1;}
+.mob-nav li{border-bottom:1px solid rgba(255,255,255,.04);}
+.mob-nav a{
+  display:block;padding:.95rem 0;
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--slv);
+  transition:color .25s,padding-left .25s;
+}
+.mob-nav a:hover{color:var(--gld);padding-left:8px;}
+.mob-cta{margin:1.5rem;background:var(--gld);color:var(--blk);font-family:'Montserrat',sans-serif;font-weight:800;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;padding:15px;text-align:center;display:block;}
+
+/* ━━━━ FLOAT CALL (mobile) ━━━━ */
+.fc{
+  display:none;position:fixed;bottom:22px;right:18px;z-index:900;
+  width:56px;height:56px;border-radius:50%;background:var(--gld);
+  align-items:center;justify-content:center;
+  box-shadow:0 6px 22px rgba(200,162,77,.45);
+  animation:fcPulse 2.5s ease-in-out infinite;
+}
+.fc svg{width:22px;height:22px;stroke:var(--blk);fill:none;stroke-width:2.5;}
+@keyframes fcPulse{
+  0%,100%{box-shadow:0 6px 22px rgba(200,162,77,.4),0 0 0 0 rgba(200,162,77,.25);}
+  50%{box-shadow:0 8px 28px rgba(200,162,77,.5),0 0 0 10px rgba(200,162,77,0);}
+}
+@media(max-width:768px){.fc{display:flex;}}
+
+/* ━━━━ BUTTONS ━━━━ */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transition:left .45s var(--ease);}
+.btn:hover::before{left:150%;}
+.btn-g{background:var(--gld);color:var(--blk);}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,162,77,.45);}
+.btn-g .arr{transition:transform .3s;}
+.btn-g:hover .arr{transform:translateX(4px);}
+.btn-o{background:transparent;color:var(--wht);border:1px solid rgba(191,195,199,.3);transition:border-color .3s,color .3s,background .3s;}
+.btn-o:hover{border-color:var(--gld);color:var(--gld);background:rgba(200,162,77,.06);}
+.btn-call{background:var(--gld);color:var(--blk);font-family:'Montserrat',sans-serif;font-weight:800;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;padding:17px 32px;display:inline-flex;align-items:center;gap:12px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.btn-call::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .45s var(--ease);}
+.btn-call:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(200,162,77,.45);}
+.btn-call:hover::before{left:150%;}
+.btn-call svg{stroke:var(--blk);fill:none;flex-shrink:0;}
+
+/* ━━━━ SECTION UTILS ━━━━ */
+.sec{padding:clamp(4rem,8vw,7rem) clamp(1.2rem,5vw,4.5rem);}
+.inner{max-width:1280px;margin:0 auto;}
+.slbl{display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-size:.54rem;letter-spacing:.46em;color:var(--gld);text-transform:uppercase;margin-bottom:.9rem;}
+.slbl::before{content:'';display:block;width:28px;height:1px;background:var(--gld);}
+.sh{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:.04em;color:var(--wht);line-height:1;margin-bottom:.9rem;}
+.sh em{font-style:normal;color:var(--gld);}
+.sp{font-size:.9rem;color:var(--slv);line-height:1.85;max-width:520px;}
+.gline{height:1px;background:linear-gradient(90deg,transparent,var(--gld),transparent);}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.rv.rl{transform:translateX(-32px);}
+.rv.rr{transform:translateX(32px);}
+.rv.on{opacity:1;transform:none;}
+
+/* ━━━━ HERO ━━━━ */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;padding:80px 5% 0;
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('https://argsecurity.com/Vehicle%20Patrol.jpg') center/cover no-repeat;
+  transform:scale(1.06);
+  animation:hzoom 18s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes hzoom{from{transform:scale(1.06) translateY(0);}to{transform:scale(1.12) translateY(-16px);}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(8,14,24,.97) 0%,rgba(10,10,10,.84) 50%,rgba(10,10,10,.93) 100%);
+}
+.hero-grad{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 55%,rgba(22,35,58,.65) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 40% at 85% 20%,rgba(200,162,77,.05) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,162,77,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,162,77,.03) 1px,transparent 1px);
+  background-size:72px 72px;
+  animation:hgrid 40s linear infinite;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 40%,black 20%,transparent 75%);
+}
+@keyframes hgrid{to{background-position:72px 72px;}}
+.hero-vign{position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 35%,rgba(0,0,0,.65) 100%);}
+.hero-fade-bot{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,var(--blk) 0%,transparent 100%);}
+.hcorner{position:absolute;width:64px;height:64px;opacity:0;animation:hcIn .7s var(--ease) 1.3s forwards;}
+.hcorner.tl{top:98px;left:5%;border-top:1px solid var(--gld);border-left:1px solid var(--gld);}
+.hcorner.tr{top:98px;right:5%;border-top:1px solid var(--gld);border-right:1px solid var(--gld);}
+.hcorner.bl{bottom:90px;left:5%;border-bottom:1px solid var(--gld);border-left:1px solid var(--gld);}
+.hcorner.br{bottom:90px;right:5%;border-bottom:1px solid var(--gld);border-right:1px solid var(--gld);}
+@keyframes hcIn{to{opacity:.32;}}
+/* floating side image */
+.hero-side-img{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:clamp(160px,18vw,260px);
+  opacity:0;animation:hbIn 1s var(--ease) 1.4s forwards;
+  border:1px solid rgba(200,162,77,.15);
+  overflow:hidden;
+  aspect-ratio:3/4;
+  pointer-events:none;
+}
+.hero-side-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) grayscale(.2);}
+.hero-side-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,transparent 60%);}
+@keyframes hbIn{to{opacity:.55;}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:min(860px,90%);}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(200,162,77,.22);padding:7px 18px;
+  margin-bottom:1.6rem;
+  font-family:'Montserrat',sans-serif;font-size:.54rem;letter-spacing:.44em;color:var(--gld);text-transform:uppercase;
+  opacity:0;animation:fuUp .7s var(--ease) .9s both;
+}
+.hero-tag::before,.hero-tag::after{content:'';display:block;width:20px;height:1px;background:var(--gld);}
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.2rem,9.5vw,7rem);
+  line-height:.93;letter-spacing:.03em;color:var(--wht);
+  margin-bottom:1.5rem;
+  opacity:0;animation:fuUp .9s var(--ease) 1.05s both;
+}
+.hero-h1 .ol{color:transparent;-webkit-text-stroke:1px var(--gld);}
+.hero-h1 .gd{
+  background:linear-gradient(90deg,var(--gld),var(--gld2),var(--gld));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200%;animation:gShim 4s linear 2.5s infinite;
+}
+@keyframes gShim{0%{background-position:0%;}100%{background-position:200%;}}
+.hero-sub{
+  font-size:clamp(.88rem,1.8vw,1.04rem);color:var(--slv);
+  max-width:580px;margin:0 auto 2.8rem;
+  opacity:0;animation:fuUp .9s var(--ease) 1.2s both;
+}
+.hero-btns{
+  display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fuUp .9s var(--ease) 1.35s both;
+}
+.hero-sep{position:absolute;bottom:130px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,162,77,.16),transparent);z-index:2;}
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(6,6,6,.88);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(200,162,77,.1);
+  opacity:0;animation:fuUp .8s var(--ease) 1.5s both;
+}
+.hst{padding:clamp(.9rem,2vw,1.4rem) 5%;text-align:center;border-right:1px solid rgba(200,162,77,.07);}
+.hst:last-child{border-right:none;}
+.hst-n{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--gld);letter-spacing:.06em;display:block;line-height:1;}
+.hst-l{font-size:clamp(.48rem,.78vw,.62rem);letter-spacing:.26em;color:var(--slv2);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;margin-top:5px;display:block;}
+@keyframes fuUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+
+/* ━━━━ TRUST BAR ━━━━ */
+.trust-bar{
+  background:var(--nvy);
+  border-top:1px solid rgba(200,162,77,.08);border-bottom:1px solid rgba(200,162,77,.08);
+  padding:.9rem clamp(1.2rem,5vw,4.5rem);
+  display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,4rem);flex-wrap:wrap;
+}
+.tb-item{display:flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--slv2);}
+.tb-item svg{width:14px;height:14px;stroke:var(--gld);fill:none;flex-shrink:0;}
+.tb-div{width:1px;height:20px;background:rgba(200,162,77,.12);}
+
+/* ━━━━ ABOUT ━━━━ */
+.about-sec{background:var(--blk2);position:relative;overflow:hidden;}
+.about-sec::after{content:'';position:absolute;top:-180px;right:-180px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(22,35,58,.3) 0%,transparent 60%);pointer-events:none;}
+.about-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,5vw,5.5rem);align-items:center;}
+.av-wrap{position:relative;max-width:440px;}
+.av-frame{
+  position:relative;aspect-ratio:4/5;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.7);
+}
+.av-frame::before{content:'';position:absolute;inset:-18px 18px 18px -18px;border:1px solid rgba(200,162,77,.18);z-index:-1;transition:border-color .4s;}
+.av-wrap:hover .av-frame::before{border-color:rgba(200,162,77,.42);}
+.av-photo{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s var(--ease);}
+.av-wrap:hover .av-photo{transform:scale(1.04);}
+.av-badge{
+  position:absolute;bottom:-20px;right:-20px;z-index:2;
+  width:94px;height:94px;border-radius:50%;
+  background:var(--nvy);border:2px solid var(--gld);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.av-badge img{width:100%;height:100%;object-fit:cover;}
+.av-yr{
+  position:absolute;top:24px;left:-26px;z-index:2;
+  background:var(--gld);color:var(--blk);padding:14px 16px;text-align:center;line-height:1;
+}
+.av-yr b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.04em;}
+.av-yr span{font-family:'Montserrat',sans-serif;font-size:.5rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.ac-pills{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.2rem;}
+.pill{display:flex;gap:12px;padding:1.1rem;border:1px solid rgba(191,195,199,.05);transition:border-color .3s,background .3s;}
+.pill:hover{border-color:rgba(200,162,77,.2);background:rgba(200,162,77,.025);}
+.pill-ico{width:32px;height:32px;flex-shrink:0;border:1px solid rgba(200,162,77,.22);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s;}
+.pill:hover .pill-ico{border-color:var(--gld);background:rgba(200,162,77,.1);}
+.pill-ico svg{width:14px;height:14px;stroke:var(--gld);fill:none;}
+.pill-t{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.1em;color:var(--wht);margin-bottom:3px;text-transform:uppercase;}
+.pill-d{font-size:.74rem;color:var(--slv2);line-height:1.55;}
+
+/* ━━━━ VISUAL GALLERY ━━━━ */
+.visual-sec{background:var(--blk);overflow:hidden;}
+.vis-hd{text-align:center;padding:clamp(2rem,4vw,3.5rem) clamp(1.2rem,5vw,4.5rem) 0;margin-bottom:2px;}
+.vis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(200,162,77,.06);}
+.vis-card{
+  position:relative;overflow:hidden;aspect-ratio:2/3;
+  background:var(--nvy);
+}
+.vis-card img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .7s var(--ease),filter .5s;}
+.vis-card:hover img{transform:scale(1.07);filter:brightness(1.1);}
+.vis-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,.94) 0%,rgba(10,10,10,.25) 50%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
+}
+.vis-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.14em;color:var(--wht);text-transform:uppercase;}
+.vis-sub{font-size:.62rem;color:var(--gld);margin-top:3px;letter-spacing:.1em;font-family:'Montserrat',sans-serif;font-weight:600;}
+.vis-num{
+  position:absolute;top:1rem;left:1rem;
+  font-family:'Bebas Neue',sans-serif;font-size:.7rem;letter-spacing:.22em;
+  color:rgba(200,162,77,.35);
+}
+
+/* ━━━━ SERVICES ━━━━ */
+.srv-sec{
+  position:relative;overflow:hidden;
+  background:var(--nvy);
+}
+.srv-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% -5%,rgba(200,162,77,.06) 0%,transparent 60%),linear-gradient(180deg,rgba(10,10,10,.35) 0%,transparent 20%,rgba(10,10,10,.35) 100%);pointer-events:none;}
+.srv-hd{text-align:center;margin-bottom:3.5rem;}
+.srv-hd .sp{margin:.7rem auto 0;}
+.srv-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:rgba(200,162,77,.07);
+}
+.sc{
+  background:rgba(10,10,10,.97);
+  position:relative;overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s;
+}
+.sc-img{position:relative;height:200px;overflow:hidden;}
+.sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),filter .5s;}
+.sc:hover .sc-img img{transform:scale(1.07);filter:brightness(1.1);}
+.sc-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.2) 0%,rgba(10,10,10,.85) 100%);}
+.sc-body{padding:2rem 1.8rem;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gld3),var(--gld),var(--gld3));transform:scaleX(0);transform-origin:left;transition:transform .38s var(--ease);}
+.sc:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.6);}
+.sc:hover::before{transform:scaleX(1);}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:.68rem;letter-spacing:.36em;color:rgba(200,162,77,.28);display:block;margin-bottom:.9rem;transition:color .3s;}
+.sc:hover .sc-n{color:rgba(200,162,77,.55);}
+.sc-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.88rem;letter-spacing:.06em;color:var(--wht);margin-bottom:.6rem;text-transform:uppercase;}
+.sc-desc{font-size:.78rem;color:var(--slv2);line-height:1.72;}
+.sc-more{display:inline-flex;align-items:center;gap:6px;margin-top:1.2rem;font-family:'Montserrat',sans-serif;font-size:.56rem;letter-spacing:.28em;color:var(--gld);text-transform:uppercase;opacity:0;transform:translateX(-5px);transition:opacity .3s,transform .3s;}
+.sc:hover .sc-more{opacity:1;transform:none;}
+.sc-more svg{width:12px;height:12px;stroke:var(--gld);fill:none;transition:transform .3s;}
+.sc-more:hover svg{transform:translateX(3px);}
+
+/* ━━━━ WHY CHOOSE US ━━━━ */
+.why-sec{background:var(--blk);position:relative;overflow:hidden;}
+.why-bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=60&auto=format') center/cover no-repeat;
+  opacity:.06;
+  pointer-events:none;
+}
+.why-bg-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(6rem,18vw,16rem);letter-spacing:.12em;color:rgba(200,162,77,.02);white-space:nowrap;pointer-events:none;user-select:none;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5.5rem);}
+.why-feats{display:flex;flex-direction:column;gap:.9rem;}
+.wf{
+  display:flex;gap:16px;padding:1.3rem 1.4rem;
+  border:1px solid rgba(191,195,199,.05);
+  position:relative;
+  transition:border-color .35s,background .35s,transform .35s;
+}
+.wf::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gld);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease);}
+.wf:hover{border-color:rgba(200,162,77,.2);background:rgba(200,162,77,.025);transform:translateX(5px);}
+.wf:hover::before{transform:scaleY(1);}
+.wf-ico{width:40px;height:40px;flex-shrink:0;background:rgba(200,162,77,.07);border:1px solid rgba(200,162,77,.16);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s;}
+.wf:hover .wf-ico{background:rgba(200,162,77,.14);border-color:var(--gld);}
+.wf-ico svg{width:17px;height:17px;stroke:var(--gld);fill:none;stroke-width:1.6;}
+.wf-t{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.08em;color:var(--wht);margin-bottom:4px;text-transform:uppercase;}
+.wf-d{font-size:.77rem;color:var(--slv2);line-height:1.68;}
+/* right panel */
+.why-panel{display:flex;flex-direction:column;gap:1.4rem;}
+.why-card{background:var(--nvy);border:1px solid rgba(200,162,77,.1);padding:1.8rem;}
+.wc-head{display:flex;align-items:center;gap:14px;margin-bottom:1.4rem;}
+.wc-head-ico{width:50px;height:50px;flex-shrink:0;border:1px solid rgba(200,162,77,.2);display:flex;align-items:center;justify-content:center;}
+.wc-head-ico svg{width:26px;height:26px;stroke:var(--gld);fill:none;stroke-width:1.2;}
+.wc-ttl{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.18em;color:var(--gld);text-transform:uppercase;line-height:1.5;}
+.wc-ttl span{display:block;color:var(--slv2);font-weight:400;font-size:.64rem;letter-spacing:.05em;margin-top:3px;}
+.wc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,162,77,.07);}
+.ws{background:rgba(8,8,8,.96);padding:1.1rem .9rem;text-align:center;}
+.ws-n{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gld);letter-spacing:.06em;display:block;line-height:1;}
+.ws-l{font-size:.5rem;letter-spacing:.2em;color:var(--slv2);text-transform:uppercase;font-family:'Montserrat',sans-serif;font-weight:600;display:block;margin-top:3px;}
+/* testimonials */
+.testi{background:rgba(8,8,8,.7);border:1px solid rgba(200,162,77,.09);padding:1.8rem;position:relative;}
+.testi::before{content:'\201C';position:absolute;top:-8px;left:16px;font-family:'Bebas Neue',sans-serif;font-size:4.5rem;line-height:1;color:rgba(200,162,77,.12);}
+.testi-txt{font-size:.82rem;color:var(--slv);line-height:1.82;font-style:italic;margin-bottom:1.1rem;}
+.testi-auth{display:flex;align-items:center;gap:12px;}
+.testi-av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid rgba(200,162,77,.25);}
+.testi-av img{width:100%;height:100%;object-fit:cover;}
+.testi-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.74rem;color:var(--wht);}
+.testi-role{font-size:.64rem;color:var(--slv2);margin-top:2px;}
+
+/* ━━━━ TESTIMONIALS FULL SECTION ━━━━ */
+.testi-sec{
+  background:var(--nvy);position:relative;overflow:hidden;
+}
+.testi-sec::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1200&q=50&auto=format') center/cover no-repeat;opacity:.05;pointer-events:none;}
+.testi-sec::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(22,35,58,.9) 0%,rgba(10,10,10,.85) 100%);pointer-events:none;}
+.testi-inner{position:relative;z-index:1;}
+.testi-hd{text-align:center;margin-bottom:3.5rem;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.tc{
+  background:rgba(8,8,8,.65);border:1px solid rgba(200,162,77,.09);
+  padding:2rem 1.8rem;position:relative;
+  transition:border-color .35s,background .35s,transform .35s;
+}
+.tc:hover{border-color:rgba(200,162,77,.22);background:rgba(8,8,8,.88);transform:translateY(-4px);}
+.tc::before{content:'\201C';position:absolute;top:-6px;left:16px;font-family:'Bebas Neue',sans-serif;font-size:4rem;line-height:1;color:rgba(200,162,77,.1);}
+.tc-stars{display:flex;gap:4px;margin-bottom:1rem;}
+.tc-stars span{color:var(--gld);font-size:.8rem;}
+.tc-txt{font-size:.8rem;color:var(--slv);line-height:1.82;font-style:italic;margin-bottom:1.3rem;}
+.tc-auth{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(200,162,77,.07);padding-top:1rem;}
+.tc-av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid rgba(200,162,77,.2);}
+.tc-av img{width:100%;height:100%;object-fit:cover;}
+.tc-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;color:var(--wht);}
+.tc-role{font-size:.62rem;color:var(--slv2);margin-top:2px;}
+
+/* ━━━━ AREAS ━━━━ */
+.areas-sec{background:var(--blk2);position:relative;overflow:hidden;}
+.areas-sec::before{content:'';position:absolute;bottom:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,162,77,.04) 0%,transparent 60%);}
+.areas-hd{text-align:center;margin-bottom:3.5rem;}
+.areas-hd .sp{margin:.7rem auto 0;}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(200,162,77,.07);margin-bottom:2px;}
+.ac2{
+  background:rgba(8,8,8,.95);
+  position:relative;overflow:hidden;
+  transition:background .32s,transform .32s;
+  aspect-ratio:unset;
+}
+.ac2-img{height:140px;overflow:hidden;position:relative;}
+.ac2-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+.ac2:hover .ac2-img img{transform:scale(1.08);}
+.ac2-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.2),rgba(8,8,8,.75));}
+.ac2-body{padding:1.2rem;text-align:center;}
+.ac2-ico{width:22px;height:22px;margin:0 auto .5rem;}
+.ac2-ico svg{width:100%;height:100%;stroke:var(--gld);fill:none;stroke-width:1.5;}
+.ac2-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.12em;color:var(--wht);text-transform:uppercase;margin-bottom:3px;}
+.ac2-sub{font-size:.62rem;color:var(--slv2);}
+.ac2::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gld);transform:scaleX(0);transition:transform .32s var(--ease);}
+.ac2:hover{background:rgba(16,26,42,.97);transform:translateY(-3px);}
+.ac2:hover::after{transform:scaleX(1);}
+.areas-foot{background:rgba(8,8,8,.65);border:1px solid rgba(200,162,77,.07);padding:1.4rem 2rem;text-align:center;}
+.areas-foot p{font-family:'Montserrat',sans-serif;font-size:.68rem;letter-spacing:.18em;color:var(--slv);text-transform:uppercase;}
+.areas-foot strong{color:var(--gld);}
+
+/* ━━━━ CONTACT ━━━━ */
+.contact-sec{background:var(--blk2);position:relative;overflow:hidden;}
+.contact-sec::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gld),transparent);}
+.contact-sec::after{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1551808525-99a805ba1384?w=1200&q=50&auto=format') right center/50% auto no-repeat;
+  opacity:.04;pointer-events:none;
+}
+.contact-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,5vw,5.5rem);position:relative;z-index:1;}
+.ci{display:flex;gap:14px;align-items:flex-start;padding:1.1rem 0;border-bottom:1px solid rgba(191,195,199,.04);}
+.ci:first-of-type{border-top:1px solid rgba(191,195,199,.04);}
+.ci-ico{width:36px;height:36px;flex-shrink:0;background:rgba(200,162,77,.06);border:1px solid rgba(200,162,77,.16);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s;}
+.ci:hover .ci-ico{background:rgba(200,162,77,.13);border-color:var(--gld);}
+.ci-ico svg{width:15px;height:15px;stroke:var(--gld);fill:none;stroke-width:1.6;}
+.ci-lbl{font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.28em;color:var(--gld);text-transform:uppercase;margin-bottom:2px;}
+.ci-val{font-size:.85rem;color:var(--wht);font-weight:600;}
+.ci-val a{color:inherit;transition:color .25s;}
+.ci-val a:hover{color:var(--gld);}
+.cform{display:flex;flex-direction:column;gap:.9rem;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.28em;color:var(--gld);text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(191,195,199,.1);border-bottom:1px solid rgba(191,195,199,.18);
+  color:var(--wht);padding:12px 14px;
+  font-family:'Open Sans',sans-serif;font-size:.85rem;
+  outline:none;width:100%;
+  transition:border-color .3s,background .3s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gld);background:rgba(200,162,77,.03);}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--slv3);}
+.fg select{-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8A24D' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;cursor:pointer;background-color:rgba(255,255,255,.025);}
+.fg select option{background:var(--nvy);color:var(--wht);}
+.fg textarea{resize:vertical;min-height:110px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.bsub{width:100%;background:transparent;border:1px solid var(--gld);color:var(--gld);font-family:'Montserrat',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;padding:15px;position:relative;overflow:hidden;transition:color .32s var(--ease);margin-top:.3rem;}
+.bsub::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gld);transition:left .32s var(--ease);z-index:-1;}
+.bsub:hover{color:var(--blk);}
+.bsub:hover::before{left:0;}
+.fsuccess{display:none;padding:2rem;text-align:center;border:1px solid rgba(200,162,77,.22);background:rgba(200,162,77,.04);margin-top:.5rem;}
+.fsuccess-ttl{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.16em;color:var(--gld);margin-bottom:8px;}
+.fsuccess p{font-size:.8rem;color:var(--slv);}
+
+/* ━━━━ CAREERS ━━━━ */
+.careers-sec{
+  position:relative;overflow:hidden;
+  min-height:560px;display:flex;align-items:center;
+}
+.careers-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=70&auto=format') center/cover no-repeat;
+}
+.careers-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,14,24,.96) 0%,rgba(22,35,58,.88) 100%);}
+.careers-inner{
+  position:relative;z-index:1;
+  max-width:680px;margin:0 auto;text-align:center;
+  padding:clamp(4rem,8vw,7rem) clamp(1.2rem,5vw,4.5rem);
+}
+.careers-inner .sp{margin:1.1rem auto 2.3rem;}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;margin-bottom:2.8rem;}
+.perk{display:flex;flex-direction:column;align-items:center;gap:7px;font-family:'Montserrat',sans-serif;font-size:.57rem;letter-spacing:.2em;color:var(--slv2);text-transform:uppercase;transition:color .3s;}
+.perk svg{width:20px;height:20px;stroke:var(--gld);fill:none;stroke-width:1.5;transition:filter .3s;}
+.perk:hover{color:var(--slv);}
+.perk:hover svg{filter:drop-shadow(0 0 5px rgba(200,162,77,.5));}
+
+/* ━━━━ FOOTER ━━━━ */
+footer{background:#060606;border-top:1px solid rgba(200,162,77,.09);padding:clamp(3rem,6vw,5rem) clamp(1.2rem,5vw,4.5rem) clamp(2rem,4vw,3rem);}
+.footer-grid{max-width:1280px;margin:0 auto 2.5rem;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:clamp(1.5rem,3vw,3.5rem);}
+.fl{display:flex;align-items:center;gap:12px;margin-bottom:.9rem;}
+.fl-ico{width:36px;height:36px;flex-shrink:0;}
+.fl-ico svg{width:100%;height:100%;stroke:var(--gld);fill:none;stroke-width:1.3;}
+.fl-name{font-family:'Montserrat',sans-serif;font-weight:900;font-size:.82rem;letter-spacing:.15em;color:var(--wht);text-transform:uppercase;}
+.fl-name small{display:block;font-size:.42rem;font-weight:600;letter-spacing:.38em;color:var(--gld);margin-top:3px;}
+.fd{font-size:.75rem;color:var(--slv2);line-height:1.82;margin-bottom:1.4rem;max-width:280px;}
+.fsocs{display:flex;gap:9px;}
+.fsoc{width:32px;height:32px;border:1px solid rgba(191,195,199,.09);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s;}
+.fsoc:hover{border-color:var(--gld);background:rgba(200,162,77,.08);}
+.fsoc svg{width:13px;height:13px;stroke:var(--slv2);fill:none;transition:stroke .3s;}
+.fsoc:hover svg{stroke:var(--gld);}
+.fct{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.57rem;letter-spacing:.32em;color:var(--gld);text-transform:uppercase;margin-bottom:1.1rem;}
+.flinks{list-style:none;}
+.flinks li{margin-bottom:.6rem;}
+.flinks a{font-size:.74rem;color:var(--slv2);font-family:'Open Sans',sans-serif;transition:color .25s,padding-left .25s;display:inline-block;}
+.flinks a:hover{color:var(--gld);padding-left:4px;}
+.fbot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid rgba(191,195,199,.05);flex-wrap:wrap;gap:.8rem;}
+.fcopy{font-size:.66rem;color:var(--slv2);font-family:'Montserrat',sans-serif;letter-spacing:.06em;}
+.fcopy span{color:var(--gld);}
+.flic{font-size:.6rem;color:var(--slv2);letter-spacing:.12em;text-transform:uppercase;font-family:'Montserrat',sans-serif;}
+
+/* ━━━━ RESPONSIVE ━━━━ */
+@media(max-width:1080px){
+  .n-links,.n-call,.n-btn{display:none;}
+  .n-burger{display:flex;}
+  .about-grid,.why-grid,.contact-grid{grid-template-columns:1fr;}
+  .srv-grid{grid-template-columns:1fr 1fr;}
+  .areas-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+  .av-yr{top:18px;left:-14px;}
+  .av-badge{width:76px;height:76px;bottom:-14px;right:-14px;}
+  .hero-side-img{display:none;}
+  .hcorner{display:none;}
+  .vis-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:660px){
+  .hero-h1{font-size:2.9rem;}
+  .srv-grid{grid-template-columns:1fr;}
+  .areas-grid{grid-template-columns:1fr 1fr;}
+  .frow{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .fbot{flex-direction:column;text-align:center;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .hst:nth-child(3){border-top:1px solid rgba(200,162,77,.07);}
+  .hst:nth-child(4){border-top:1px solid rgba(200,162,77,.07);}
+  .ac-pills{grid-template-columns:1fr;}
+  .perks{gap:1.6rem;}
+  .vis-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .av-yr{display:none;}
+  .wc-stats{grid-template-columns:1fr 1fr 1fr;}
+  .trust-bar{gap:1rem;}
+}
+@media(max-width:420px){
+  .hero-btns{flex-direction:column;align-items:center;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .vis-grid{grid-template-columns:1fr;}
+  .areas-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ━━━ LOADER ━━━ -->
+<div id="loader">
+  <div class="ld-shield">
+    <img src="img/logo.png">
+  </div>
+  <div class="ld-name">OUTPOST SECURITY</div>
+  <div class="ld-sub">Elite Protection Services</div>
+  <div class="ld-bar"><div class="ld-bar-inner"></div></div>
+</div>
+
+<!-- ━━━ NAV ━━━ -->
+<nav id="nav">
+  <a class="n-logo" href="#home">
+    <div class="n-logo-icon">
+      <img src="img/logo.png">
+    </div>
+    <div class="n-logo-txt">Outpost Security<small>Elite Protection Services</small></div>
+  </a>
+  <ul class="n-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#areas">Coverage</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#careers">Careers</a></li>
+  </ul>
+  <div class="n-right">
+    <a href="tel:+18005550000" class="n-call">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      (800) 555-0000
+    </a>
+    <a href="#contact" class="n-btn">Request Quote</a>
+  </div>
+  <button class="n-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mob-bg" id="mobBg"></div>
+<div class="mob-dr" id="mobDr">
+  <div class="mob-head">
+    <div class="mob-brand">OUTPOST</div>
+    <button class="mob-x" id="mobX">✕</button>
+  </div>
+  <ul class="mob-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#areas">Coverage</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#careers">Careers</a></li>
+  </ul>
+  <a href="#contact" class="mob-cta">Request a Quote</a>
+</div>
+
+<!-- Floating call -->
+<a href="tel:+18005550000" class="fc" aria-label="Call Now">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+</a>
+
+<!-- ━━━ HERO ━━━ -->
+<section class="hero" id="home">
+  <div class="hero-img" role="img" aria-label="Los Angeles city skyline at night"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-vign" aria-hidden="true"></div>
+  <div class="hero-fade-bot" aria-hidden="true"></div>
+  <div class="hcorner tl" aria-hidden="true"></div>
+  <div class="hcorner tr" aria-hidden="true"></div>
+  <div class="hcorner bl" aria-hidden="true"></div>
+  <div class="hcorner br" aria-hidden="true"></div>
+  <!-- Floating side image: armed officer -->
+  <div class="hero-side-img" aria-hidden="true">
+    <img src="img/badge.png" alt="Armed security officer"/>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Licensed &bull; Insured &bull; Elite Force</div>
+    <h1 class="hero-h1">
+      <span class="ol">Elite</span><br/>
+      <span class="gd">Protection</span><br/>
+      Redefined
+    </h1>
+    <p class="hero-sub">Professional Security Solutions Across Southern California — executive protection, armed patrol, and event security delivered with tactical precision and corporate professionalism.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-g">
+        Request a Quote
+        <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="tel:+18005550000" class="btn btn-o">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        Call (800) 555-0000
+      </a>
+    </div>
+  </div>
+  <div class="hero-sep" aria-hidden="true"></div>
+  <div class="hero-stats" role="region" aria-label="Company statistics">
+    <div class="hst"><span class="hst-n" data-count="15" data-suffix="+">0+</span><span class="hst-l">Years Operating</span></div>
+    <div class="hst"><span class="hst-n" data-count="500" data-suffix="+">0+</span><span class="hst-l">Officers Deployed</span></div>
+    <div class="hst"><span class="hst-n">24/7</span><span class="hst-l">Rapid Response</span></div>
+    <div class="hst"><span class="hst-n" data-count="200" data-suffix="+">0+</span><span class="hst-l">Active Clients</span></div>
+  </div>
+</section>
+
+<!-- ━━━ TRUST BAR ━━━ -->
+<div class="trust-bar">
+  <div class="tb-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    CA BSIS Licensed
+  </div>
+  <div class="tb-div"></div>
+  <div class="tb-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+    $2M+ Liability
+  </div>
+  <div class="tb-div"></div>
+  <div class="tb-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    24/7 Command Center
+  </div>
+  <div class="tb-div"></div>
+  <div class="tb-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    Ex-Military Officers
+  </div>
+  <div class="tb-div"></div>
+  <div class="tb-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Zero-Incident Record
+  </div>
+</div>
+
+<div class="gline"></div>
+
+<!-- ━━━ ABOUT ━━━ -->
+<section class="about-sec sec" id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="rv rl">
+        <div class="av-wrap">
+          <div class="av-yr"><b>15</b><span>Years of<br/>Excellence</span></div>
+          <div class="av-frame">
+            <img class="av-photo"
+              src="img/about.png"
+              alt="Professional security officer in uniform"
+              loading="eager"
+            />
+          </div>
+          <div class="av-badge">
+            <img src="img/Security badge.png" alt="Security badge" loading="lazy"/>
+          </div>
+        </div>
+      </div>
+      <div class="rv">
+        <span class="slbl">Who We Are</span>
+        <h2 class="sh">Elite Security.<br/><em>Uncompromising</em><br/>Standards.</h2>
+        <p class="sp">Outpost Security Group is Southern California's most trusted executive protection and patrol services firm. We deliver tactical-grade security with a corporate-caliber approach — because your safety deserves nothing less than the elite.</p>
+        <div class="ac-pills">
+          <div class="pill">
+            <div class="pill-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><div class="pill-t">Licensed & Insured</div><div class="pill-d">CA BSIS compliant, $2M+ liability coverage.</div></div>
+          </div>
+          <div class="pill">
+            <div class="pill-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="pill-t">24/7 Response</div><div class="pill-d">Round-the-clock dispatch and command center.</div></div>
+          </div>
+          <div class="pill">
+            <div class="pill-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div><div class="pill-t">Vetted Officers</div><div class="pill-d">Ex-military and law enforcement only.</div></div>
+          </div>
+          <div class="pill">
+            <div class="pill-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div><div class="pill-t">Rapid Deploy</div><div class="pill-d">On-site within minutes — not hours.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ VISUAL GALLERY ━━━ -->
+<section class="visual-sec" aria-label="Security operations gallery">
+  <div class="vis-grid">
+    <div class="vis-card rv" style="--d:.0s">
+      <img src="img/Armed Patrol.png" alt="Armed security officer on patrol" loading="lazy"/>
+      <div class="vis-overlay">
+        <div class="vis-num">01</div>
+        <div class="vis-title">Armed Patrol</div>
+        <div class="vis-sub">Licensed Armed Officers</div>
+      </div>
+    </div>
+    <div class="vis-card rv" style="--d:.08s">
+      <img src="img/Mobile Patrol.png" alt="Security patrol vehicle" loading="lazy"/>
+      <div class="vis-overlay">
+        <div class="vis-num">02</div>
+        <div class="vis-title">Mobile Patrol</div>
+        <div class="vis-sub">24/7 Vehicle Coverage</div>
+      </div>
+    </div>
+    <div class="vis-card rv" style="--d:.16s">
+      <img src="img/Executive Protection.png" alt="Corporate building executive protection" loading="lazy"/>
+      <div class="vis-overlay">
+        <div class="vis-num">03</div>
+        <div class="vis-title">Executive Protection</div>
+        <div class="vis-sub">VIP & Corporate Security</div>
+      </div>
+    </div>
+    <div class="vis-card rv" style="--d:.24s">
+      <img src="img/Event Security.png" alt="Event security crowd management" loading="lazy"/>
+      <div class="vis-overlay">
+        <div class="vis-num">04</div>
+        <div class="vis-title">Event Security</div>
+        <div class="vis-sub">Large Scale Operations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ SERVICES ━━━ -->
+<section class="srv-sec sec" id="services">
+  <div class="inner">
+    <div class="srv-hd rv">
+      <span class="slbl">What We Offer</span>
+      <h2 class="sh">Comprehensive<br/><em>Protection Services</em></h2>
+      <p class="sp">From executive bodyguards to mobile patrol units — engineered for maximum deterrence and elite client care.</p>
+    </div>
+    <div class="srv-grid">
+      <!-- Armed Security -->
+      <div class="sc rv" style="--d:.04s">
+        <div class="sc-img">
+          <img src="img/Armed Security.png" alt="Armed security officer" loading="lazy"/>
+          <div class="sc-img-overlay"></div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-n">01</span>
+          <div class="sc-name">Armed Security</div>
+          <p class="sc-desc">Highly trained armed officers providing visible deterrence and rapid threat neutralization for high-value assets and facilities.</p>
+          <a href="#contact" class="sc-more">Learn More <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Vehicle Patrol -->
+      <div class="sc rv" style="--d:.09s">
+        <div class="sc-img">
+          <img src="img/Vehicle Patrol.png" alt="Security patrol vehicle" loading="lazy"/>
+          <div class="sc-img-overlay"></div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-n">02</span>
+          <div class="sc-name">Vehicle Patrol</div>
+          <p class="sc-desc">Marked and unmarked vehicle patrols maintaining continuous surveillance across commercial and residential zones.</p>
+          <a href="#contact" class="sc-more">Learn More <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Executive Protection -->
+      <div class="sc rv" style="--d:.14s">
+        <div class="sc-img">
+          <img src="img/Personal protective.png" alt="Executive protection meeting" loading="lazy"/>
+          <div class="sc-img-overlay"></div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-n">03</span>
+          <div class="sc-name">Executive Protection</div>
+          <p class="sc-desc">Personal protective details for executives, celebrities, and VIPs — discreet, professional, and mission-ready at all times.</p>
+          <a href="#contact" class="sc-more">Learn More <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Event Security -->
+      <div class="sc rv" style="--d:.19s">
+        <div class="sc-img">
+          <img src="https://www.jwm-rfid.com/wp-content/uploads/2025/08/Special-Event-Security2.webp" alt="Event security management" loading="lazy"/>
+          <div class="sc-img-overlay"></div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-n">04</span>
+          <div class="sc-name">Event Security</div>
+          <p class="sc-desc">Full-spectrum event management — crowd control, access management, VIP escort, and rapid crisis response at any scale.</p>
+          <a href="#contact" class="sc-more">Learn More <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Fire Watch -->
+      <div class="sc rv" style="--d:.24s">
+        <div class="sc-img">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=72&auto=format" alt="Construction site fire watch" loading="lazy"/>
+          <div class="sc-img-overlay"></div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-n">05</span>
+          <div class="sc-name">Fire Watch</div>
+          <p class="sc-desc">Certified fire watch personnel for construction sites, high-risk facilities, and all code-compliant operations statewide.</p>
+          <a href="#contact" class="sc-more">Learn More <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <!-- Residential Security -->
+      <div class="sc rv" style="--d:.29s">
+        <div class="sc-img">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=72&auto=format" alt="Luxury residential estate security" loading="lazy"/>
+          <div class="sc-img-overlay"></div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-n">06</span>
+          <div class="sc-name">Residential Security</div>
+          <p class="sc-desc">Luxury estate and community protection — gated access control, concierge security, and continuous perimeter monitoring.</p>
+          <a href="#contact" class="sc-more">Learn More <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ WHY CHOOSE US ━━━ -->
+<section class="why-sec sec" id="why">
+  <div class="why-bg-img" aria-hidden="true"></div>
+  <div class="why-bg-txt" aria-hidden="true">OUTPOST</div>
+  <div class="inner">
+    <div class="why-grid">
+      <div class="rv rl">
+        <span class="slbl">The Outpost Advantage</span>
+        <h2 class="sh">Why Industry<br/>Leaders <em>Choose</em> Us</h2>
+        <p class="sp" style="margin-bottom:2rem;">15+ years of zero-incident operations. Every protocol is field-tested, ISO-compliant, and driven by a singular mission: to protect.</p>
+        <div class="why-feats">
+          <div class="wf">
+            <div class="wf-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><div class="wf-t">Licensed & Fully Insured</div><p class="wf-d">CA BSIS licensed, $2M+ general liability. Every officer is background-checked and certified before deployment.</p></div>
+          </div>
+          <div class="wf">
+            <div class="wf-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="wf-t">24/7 Command Center</div><p class="wf-d">Our dispatch hub operates around the clock with real-time incident reporting and GPS-tracked officers.</p></div>
+          </div>
+          <div class="wf">
+            <div class="wf-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div><div class="wf-t">Rapid Response Time</div><p class="wf-d">Strategically positioned mobile units ensure on-scene arrival faster than any competitor in the region.</p></div>
+          </div>
+          <div class="wf">
+            <div class="wf-ico"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div><div class="wf-t">Zero-Incident Record</div><p class="wf-d">An industry-leading safety record built over 15+ years. Our protocols are continuously refined and field-proven.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-panel rv rr">
+        <div class="why-card">
+          <div class="wc-head">
+            <div class="wc-head-ico">
+              <img src="img/logo.png">
+            </div>
+            <div class="wc-ttl">Outpost Security Group<span>CA BSIS License #PPO-XXXXX</span></div>
+          </div>
+          <div class="wc-stats">
+            <div class="ws"><span class="ws-n" data-count="15" data-suffix="+">0</span><span class="ws-l">Years</span></div>
+            <div class="ws"><span class="ws-n" data-count="500" data-suffix="+">0</span><span class="ws-l">Officers</span></div>
+            <div class="ws"><span class="ws-n">99.8%</span><span class="ws-l">Retention</span></div>
+          </div>
+        </div>
+        <div class="testi">
+          <p class="testi-txt">"Outpost Security redefined what professional protection looks like. Their officers are sharp, discreet, and genuinely exceptional. We wouldn't trust anyone else with our assets or our team."</p>
+          <div class="testi-auth">
+            <div class="testi-av">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFtQoTum9iBSGZBzENvwCTfMR0NxChR7RQFQ&s" alt="James Merritt" loading="lazy"/>
+            </div>
+            <div><div class="testi-name">James Merritt</div><div class="testi-role">CEO, Pacific Ventures Group</div></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:2px;background:rgba(200,162,77,.07);">
+          <div style="flex:1;background:rgba(8,8,8,.9);padding:1.2rem;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.6rem;letter-spacing:.28em;color:rgba(200,162,77,.4);margin-bottom:.4rem;">COVERAGE</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.12em;color:var(--wht);text-transform:uppercase;">SoCal-Wide</div>
+          </div>
+          <div style="flex:1;background:rgba(8,8,8,.9);padding:1.2rem;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.6rem;letter-spacing:.28em;color:rgba(200,162,77,.4);margin-bottom:.4rem;">RESPONSE</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.12em;color:var(--wht);text-transform:uppercase;">&lt; 12 Minutes</div>
+          </div>
+          <div style="flex:1;background:rgba(8,8,8,.9);padding:1.2rem;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.6rem;letter-spacing:.28em;color:rgba(200,162,77,.4);margin-bottom:.4rem;">INCIDENTS</div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.12em;color:var(--gld);text-transform:uppercase;">Zero Critical</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ TESTIMONIALS ━━━ -->
+<section class="testi-sec sec">
+  <div class="testi-inner inner">
+    <div class="testi-hd rv">
+      <span class="slbl">Client Confidence</span>
+      <h2 class="sh">Trusted by Industry<br/><em>Decision Makers</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tc rv" style="--d:.04s">
+        <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="tc-txt">"From our first call to ongoing patrol coverage, Outpost delivered absolute professionalism. Our corporate campus has never felt more secure."</p>
+        <div class="tc-auth">
+          <div class="tc-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&auto=format" alt="Robert Chen" loading="lazy"/></div>
+          <div><div class="tc-name">Robert Chen</div><div class="tc-role">COO, Nexus Capital Partners</div></div>
+        </div>
+      </div>
+      <div class="tc rv" style="--d:.1s">
+        <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="tc-txt">"We hired Outpost for a high-profile gala with 2,000+ guests. Every officer was impeccably professional — zero incidents, zero stress. We'll never use anyone else."</p>
+        <div class="tc-auth">
+          <div class="tc-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format" alt="Sarah Williams" loading="lazy"/></div>
+          <div><div class="tc-name">Sarah Williams</div><div class="tc-role">VP Events, Meridian Foundation</div></div>
+        </div>
+      </div>
+      <div class="tc rv" style="--d:.16s">
+        <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="tc-txt">"Outpost's executive protection team traveled cross-country with our leadership team. Seamless, discreet, and mission-critical. Exactly what we needed."</p>
+        <div class="tc-auth">
+          <div class="tc-av"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&q=80&auto=format" alt="Michael Torres" loading="lazy"/></div>
+          <div><div class="tc-name">Michael Torres</div><div class="tc-role">Director of Security, Halcyon Corp</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ SERVICE AREAS ━━━ -->
+<section class="areas-sec sec" id="areas">
+  <div class="inner">
+    <div class="areas-hd rv">
+      <span class="slbl">Where We Operate</span>
+      <h2 class="sh">Southern California<br/><em>Coverage Network</em></h2>
+      <p class="sp">Rapid response capabilities across every major Southern California market — 24 hours a day, 365 days a year.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="ac2 rv" style="--d:.04s">
+        <div class="ac2-img">
+          <img src="https://cdn.beta.metro.net/wp-content/uploads/2021/05/18094651/SE_190828_6079_FINAL-Cropped.jpg" alt="Los Angeles skyline" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">Los Angeles</div><div class="ac2-sub">Metro &amp; Downtown</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.08s">
+        <div class="ac2-img">
+          <img src="https://www.presstelegram.com/wp-content/uploads/2021/07/LPT-L-LBPORT-NEWTERMINAL-0703-01.jpg?w=1800&resize=1800,1800" alt="Long Beach port" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">Long Beach</div><div class="ac2-sub">Port &amp; Harbor</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.12s">
+        <div class="ac2-img">
+          <img src="https://images.trvl-media.com/place/603224/fa471f20-ac56-4707-a567-543773f4a3e9.jpg" alt="Orange County" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">Orange County</div><div class="ac2-sub">Irvine · Anaheim · OC</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.16s">
+        <div class="ac2-img">
+          <img src="https://res.cloudinary.com/dtljonz0f/image/upload/c_auto,ar_16:9,g_auto/f_auto/q_auto/v1/san%20diego%20non%20ed%202?_a=BAVAZGDY0" alt="San Diego" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">San Diego</div><div class="ac2-sub">County-wide</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.2s">
+        <div class="ac2-img">
+          <img src="https://drupal-prod.visitcalifornia.com/sites/default/files/styles/fixed_300/public/2025-01/VC_Inland-Empire-Region_gty-830847900-RF_1280x640.jpg.webp?itok=68HY4mDh" alt="Riverside inland empire" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">Riverside</div><div class="ac2-sub">Inland Empire</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.24s">
+        <div class="ac2-img">
+          <img src="https://waldenfamily.org/wp-content/uploads/2024/05/san-bernardino.jpeg" alt="San Bernardino" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">San Bernardino</div><div class="ac2-sub">East Valley</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.28s">
+        <div class="ac2-img">
+          <img src="https://venturacountycoast.com/wp-content/uploads/2024/03/kayaking-at-channel-islands-national-park-1920x882.jpg" alt="Ventura County coastline" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">Ventura County</div><div class="ac2-sub">Coastal &amp; Valley</div>
+        </div>
+      </div>
+      <div class="ac2 rv" style="--d:.32s">
+        <div class="ac2-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWhIvT3Dr9zqJ3A-rC3Hh76k4LUx9iXgBWew&s" alt="Palm Springs desert resort" loading="lazy"/>
+          <div class="ac2-img-overlay"></div>
+        </div>
+        <div class="ac2-body">
+          <div class="ac2-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ac2-name">Palm Springs</div><div class="ac2-sub">Desert Resort Zone</div>
+        </div>
+      </div>
+    </div>
+    <div class="areas-foot rv"><p>Statewide deployment available for large-scale operations — <strong>contact us</strong> for multi-site and regional contracts.</p></div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ CONTACT ━━━ -->
+<section class="contact-sec sec" id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div class="rv rl">
+        <span class="slbl">Get in Touch</span>
+        <h2 class="sh">Request a<br/><em>Security</em><br/>Consultation</h2>
+        <p class="sp">Our consultants are available 24/7 to assess your needs and design a protection plan for your exact requirements.</p>
+        <div style="margin-top:2rem;">
+          <div class="ci">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+            <div><div class="ci-lbl">24/7 Emergency Line</div><div class="ci-val"><a href="tel:+18005550000">(800) 555-0000</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:info@outpostsecurity.com">info@outpostsecurity.com</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="ci-lbl">Headquarters</div><div class="ci-val">Los Angeles, California</div></div>
+          </div>
+        </div>
+        <a href="tel:+18005550000" class="btn-call" style="margin-top:2rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Tap to Call — 24/7
+        </a>
+      </div>
+      <div class="rv rr">
+        <form class="cform" id="cform" novalidate>
+          <div class="frow">
+            <div class="fg"><label>First Name *</label><input type="text" placeholder="John" required autocomplete="given-name"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" autocomplete="family-name"/></div>
+          </div>
+          <div class="fg"><label>Email Address *</label><input type="email" placeholder="john@company.com" required autocomplete="email"/></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="(310) 555-0000" autocomplete="tel"/></div>
+          <div class="fg">
+            <label>Service Required</label>
+            <select>
+              <option value="">Select a Service</option>
+              <option>Armed Security Officers</option>
+              <option>Executive Protection / VIP</option>
+              <option>Vehicle Patrol</option>
+              <option>Event Security</option>
+              <option>Fire Watch</option>
+              <option>Residential / Estate Security</option>
+              <option>Other / Custom</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Describe your security needs, location, and timeline…"></textarea></div>
+          <button type="submit" class="bsub" id="subBtn">Send Request — Response Within 1 Hour</button>
+        </form>
+        <div class="fsuccess" id="fsuccess">
+          <div class="fsuccess-ttl">REQUEST RECEIVED</div>
+          <p>Thank you. A security consultant will contact you within the hour to discuss your requirements in detail.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ━━━ CAREERS ━━━ -->
+<section class="careers-sec" id="careers">
+  <div class="careers-bg"></div>
+  <div class="careers-overlay"></div>
+  <div class="careers-inner rv">
+    <span class="slbl">Join Our Force</span>
+    <h2 class="sh">Careers at<br/><em>Outpost Security</em></h2>
+    <p class="sp">We seek disciplined, professional individuals ready to serve at the highest level. Join a team that respects your experience and rewards excellence.</p>
+    <div class="perks">
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Competitive Pay</div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Benefits Package</div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Flexible Shifts</div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Career Growth</div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Elite Team</div>
+    </div>
+    <a href="mailto:careers@outpostsecurity.com?subject=Officer%20Application" class="btn btn-g">
+      Apply Now
+      <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ━━━ FOOTER ━━━ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fl">
+        <div class="fl-ico">
+          <img src="img/logo.png">
+          </svg>
+        </div>
+        <div class="fl-name">Outpost Security<small>Elite Protection Services</small></div>
+      </div>
+      <p class="fd">California's premier executive protection and security services group. Tactical precision. Corporate professionalism. Uncompromising standards — every deployment.</p>
+      <div class="fsocs">
+        <a href="#" class="fsoc" aria-label="Facebook"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="fsoc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" class="fsoc" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="fct">Services</div>
+      <ul class="flinks">
+        <li><a href="#services">Armed Security</a></li>
+        <li><a href="#services">Vehicle Patrol</a></li>
+        <li><a href="#services">Executive Protection</a></li>
+        <li><a href="#services">Event Security</a></li>
+        <li><a href="#services">Fire Watch</a></li>
+        <li><a href="#services">Residential Security</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">Company</div>
+      <ul class="flinks">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#areas">Service Areas</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">Contact</div>
+      <ul class="flinks">
+        <li><a href="tel:+18005550000">(800) 555-0000</a></li>
+        <li><a href="mailto:info@outpostsecurity.com">info@outpostsecurity.com</a></li>
+        <li><a href="#areas">Los Angeles, CA</a></li>
+        <li style="margin-top:1rem;"><a href="tel:+18005550000" style="color:var(--gld);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;">▶ 24/7 Emergency Line</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fcopy">© 2025 <span>Outpost Security Group</span>. All rights reserved. CA BSIS Lic. #PPO-XXXXX</div>
+    <div class="flic">Licensed · Bonded · Insured</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ── PRELOADER ── */
+var loader=document.getElementById('loader');
+function hideLoader(){loader.classList.add('hide');}
+if(document.readyState==='complete'){setTimeout(hideLoader,1600);}
+else{window.addEventListener('load',function(){setTimeout(hideLoader,1600);});}
+
+/* ── NAV SCROLL ── */
+var nav=document.getElementById('nav');
+function onScroll(){nav.classList.toggle('scrolled',window.scrollY>60);}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* ── MOBILE DRAWER ── */
+var burger=document.getElementById('burger');
+var mobBg=document.getElementById('mobBg');
+var mobDr=document.getElementById('mobDr');
+var mobX=document.getElementById('mobX');
+function openDrawer(){mobDr.classList.add('on');mobBg.classList.add('on');burger.classList.add('open');document.body.style.overflow='hidden';}
+function closeDrawer(){mobDr.classList.remove('on');mobBg.classList.remove('on');burger.classList.remove('open');document.body.style.overflow='';}
+burger.addEventListener('click',openDrawer);
+mobX.addEventListener('click',closeDrawer);
+mobBg.addEventListener('click',closeDrawer);
+mobDr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+
+/* ── REVEAL ON SCROLL ── */
+var rvEls=document.querySelectorAll('.rv');
+var rvObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      var delay=(parseFloat(e.target.style.getPropertyValue('--d'))||0)*1000;
+      setTimeout(function(){e.target.classList.add('on');},delay);
+      rvObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.07,rootMargin:'0px 0px -20px 0px'});
+rvEls.forEach(function(el){rvObs.observe(el);});
+
+/* ── HERO PARALLAX ── */
+var heroBg=document.querySelector('.hero-img');
+window.addEventListener('scroll',function(){
+  if(window.scrollY<window.innerHeight&&heroBg){
+    heroBg.style.transform='scale(1.06) translateY('+window.scrollY*.18+'px)';
+  }
+},{passive:true});
+
+/* ── COUNTER ANIMATION ── */
+function animCount(el,target,suffix){
+  var current=0,inc=target/60;
+  var t=setInterval(function(){
+    current=Math.min(current+inc,target);
+    el.textContent=Math.round(current)+suffix;
+    if(current>=target)clearInterval(t);
+  },16);
+}
+var counters=document.querySelectorAll('[data-count]');
+var cntObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      animCount(e.target,+e.target.dataset.count,e.target.dataset.suffix||'+');
+      cntObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.6});
+counters.forEach(function(el){cntObs.observe(el);});
+
+/* ── ACTIVE NAV ── */
+var secs=document.querySelectorAll('section[id]');
+var navAs=document.querySelectorAll('.n-links a');
+window.addEventListener('scroll',function(){
+  var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-110)cur=s.id;});
+  navAs.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});
+},{passive:true});
+
+/* ── FORM SUBMIT ── */
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var valid=true;
+  this.querySelectorAll('[required]').forEach(function(f){
+    if(!f.value.trim()){
+      valid=false;
+      f.style.borderColor='rgba(200,80,80,.55)';
+      f.addEventListener('input',function(){this.style.borderColor='';},{once:true});
+    }
+  });
+  if(!valid)return;
+  var btn=document.getElementById('subBtn');
+  btn.textContent='Sending…';btn.disabled=true;
+  var form=this;
+  setTimeout(function(){
+    form.style.display='none';
+    document.getElementById('fsuccess').style.display='block';
+  },900);
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=this.getAttribute('href');
+    if(id==='#')return;
+    var t=document.querySelector(id);
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+})();
+</script>
+</body>
+</html>
